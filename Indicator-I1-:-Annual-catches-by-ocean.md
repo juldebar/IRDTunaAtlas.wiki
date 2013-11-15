@@ -1,6 +1,6 @@
 This indicator produce a graph of annual catches by ocean for each species present in the input data. An associated RDF file is also produced.
 
-
+Data can come from [http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas](http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas) using the layer named "i1i2_mv".
 
 Use:
 ```r
