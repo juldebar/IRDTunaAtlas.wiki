@@ -1,8 +1,9 @@
+## Description
 This indicator produce a graph of annual catches by ocean for each species present in the input data. An associated RDF file is also produced.
 
 Data can come from [http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas](http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas) using the layer named "i1i2_mv".
 
-Use:
+## Use
 ```r
 library(IRDTunaAtlas)
 csv.df <- read.csv("/home/norbert/Boulot/iMarine/WPS/Atlas/CSV/i1i2.csv", stringsAsFactors=FALSE)
@@ -12,7 +13,8 @@ Atlas_i1_SpeciesByOcean(csv.df,
                         speciesAttributeName="species", 
                         valueAttributeName="value")
 ```
-
+## Output examples
+**CAUTION : following examples are not from real / validated data**
 ***
 Example for Thunnus alalunga (Albacore):
 ![I1 ALB](https://raw.github.com/jsubei/WikiResources/master/I1_ALB_356f5f0f8653.png)
