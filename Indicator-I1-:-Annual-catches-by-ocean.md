@@ -4,11 +4,12 @@ Data can come from [http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_at
 
 Use:
 ```r
-Atlas_i1_SpeciesByOcean(inputFilePath="i1i2.csv", 
+library(IRDTunaAtlas)
+csv.df <- read.csv("/home/norbert/Boulot/iMarine/WPS/Atlas/CSV/i1i2.csv", stringsAsFactors=FALSE)
+Atlas_i1_SpeciesByOcean(csv.df, 
                         yearAttributeName="year", 
                         oceanAttributeName="ocean", 
                         speciesAttributeName="species", 
-                        gearTypeAttributeName="gear_type", 
                         valueAttributeName="value")
 ```
 
