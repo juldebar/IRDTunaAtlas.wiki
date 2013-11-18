@@ -13,9 +13,8 @@ Atlas_i2_SpeciesByGear(csv.df,
                         speciesAttributeName="species", 
                         valueAttributeName="value")
 ```
-
-## Example
-CAUTION : following examples are not from real / validated data
+## Output examples
+**CAUTION : following examples are not from real / validated data**
 ***
 Example for Thunnus alalunga (Albacore):
 ![I1 ALB](https://raw.github.com/jsubei/WikiResources/master/I1_ALB_356f5f0f8653.png)
