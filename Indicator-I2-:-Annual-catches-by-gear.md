@@ -17,9 +17,9 @@ Atlas_i2_SpeciesByGear(csv.df,
 **CAUTION : following examples are not from real / validated data**
 ***
 Example for Thunnus alalunga (Albacore):
-![I1 ALB](https://raw.github.com/jsubei/WikiResources/master/I1_ALB_356f5f0f8653.png)
-[I1 ALB rdf](https://raw.github.com/jsubei/WikiResources/master/I1_ALB_356f5f0f8653.rdf)
+![I2 ALB](https://raw.github.com/jsubei/WikiResources/master/I2_ALB_381165a6211c.png)
+[I2 ALB rdf](https://raw.github.com/jsubei/WikiResources/master/I2_ALB_381165a6211c.rdf)
 ***
 Example for Thunnus obesus (Bigeye tuna):
-![I1 BET](https://raw.github.com/jsubei/WikiResources/master/I1_BET_356f2f16b194.png)
-[I1 BET rdf](https://raw.github.com/jsubei/WikiResources/master/I1_BET_356f2f16b194.rdf)
+![I2 BET](https://raw.github.com/jsubei/WikiResources/master/I2_BET_38117b04b67e.png)
+[I2 BET rdf](https://raw.github.com/jsubei/WikiResources/master/I2_BET_38117b04b67e.rdf)
