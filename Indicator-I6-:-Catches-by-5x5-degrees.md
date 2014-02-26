@@ -1,7 +1,7 @@
 ## Description
 This indicator build a map of 5x5 degrees squares aggregated catches. An associated RDF file is also produced.
 
-Data can come from [http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas](http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas) using the layer named "i4_mv".
+Data can come from [http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas](http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas) using the layer named "i6i7i8_mv".
 
 ## Use
 ```r
