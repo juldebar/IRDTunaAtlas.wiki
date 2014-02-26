@@ -5,21 +5,19 @@ Data can come from [http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_at
 
 ## Use
 ```r
-library(IRDTunaAtlas)
-csv.df <- read.csv("/home/norbert/Boulot/iMarine/WPS/Atlas/CSV/i1i2.csv", stringsAsFactors=FALSE)
-Atlas_i1_SpeciesByOcean(csv.df, 
-                        yearAttributeName="year", 
-                        oceanAttributeName="ocean", 
-                        speciesAttributeName="species", 
-                        valueAttributeName="value")
+require(IRDTunaAtlas)
+df <- readData(connectionType="remote", dataType="WFS",
+               url="http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas",
+               layer="ns11:i1i2_mv", 
+               ogcFilter='<ogc:Filter xmlns:ogc="http://www.opengis.net/ogc" xmlns:gml="http://www.opengis.net/gml"><ogc:PropertyIsEqualTo><ogc:PropertyName>species</ogc:PropertyName><ogc:Literal>YFT</ogc:Literal></ogc:PropertyIsEqualTo></ogc:Filter>')
+result <- Atlas_i1_SpeciesByOcean(df=df, yearAttributeName="year",
+                                  oceanAttributeName="ocean", speciesAttributeName="species",
+                                  valueAttributeName="value")
 ```
 ## Output examples
 **CAUTION : following examples are not from real / validated data**
 ***
-Example for Thunnus alalunga (Albacore):
-![I1 ALB](https://raw.github.com/jsubei/WikiResources/master/I1_ALB_356f5f0f8653.png)
-[I1 ALB rdf](https://raw.github.com/jsubei/WikiResources/master/I1_ALB_356f5f0f8653.rdf)
+Example for Thunnus albacares (yellowfin tuna):
+![I1 YFT png](https://raw.github.com/jsubei/WikiResources/master/I1_Thunnus_albacares_2f945f598110.png)
+[I1 YFT rdf](https://raw.github.com/jsubei/WikiResources/master/I1_Thunnus_albacares_2f945f598110.rdf)
 ***
-Example for Thunnus obesus (Bigeye tuna):
-![I1 BET](https://raw.github.com/jsubei/WikiResources/master/I1_BET_356f2f16b194.png)
-[I1 BET rdf](https://raw.github.com/jsubei/WikiResources/master/I1_BET_356f2f16b194.rdf)
