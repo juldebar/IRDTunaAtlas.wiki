@@ -22,6 +22,6 @@ result <- Atlas_i6_SpeciesMap(df=df,
 ## Output examples
 **CAUTION : following examples are not from real / validated data**
 ***
-Example for Thunnus albacares (yellowfin tuna) on 2000-2005:
+Example for Thunnus albacares (yellowfin tuna) on 2000:
 ![I6 YFT 2000 png](https://raw.github.com/jsubei/WikiResources/master/I6_Thunnus_albacares_2000-2000_32cc4ac98be3.png)
 [I6 YFT 2000 rdf](https://raw.github.com/jsubei/WikiResources/master/I6_Thunnus_albacares_2000-2000_32cc4ac98be3.rdf)
