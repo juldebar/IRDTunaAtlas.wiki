@@ -5,21 +5,22 @@ Data can come from [http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_at
 
 ## Use
 ```r
-library(IRDTunaAtlas)
-csv.df <- read.csv("/home/norbert/Boulot/iMarine/WPS/Atlas/CSV/i1i2.csv", stringsAsFactors=FALSE)
-Atlas_i2_SpeciesByGear(csv.df, 
-                        yearAttributeName="year", 
-                        gearTypeAttributeName="gear_type", 
-                        speciesAttributeName="species", 
-                        valueAttributeName="value")
+require(IRDTunaAtlas)
+#fetch data from IRD WFS for indicators I2, with restriction on species="YFT"
+df <- readData(connectionType="remote", dataType="WFS",
+               url="http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas",
+               layer="ns11:i1i2_mv", 
+               ogcFilter='<ogc:Filter xmlns:ogc="http://www.opengis.net/ogc" xmlns:gml="http://www.opengis.net/gml"><ogc:PropertyIsEqualTo><ogc:PropertyName>species</ogc:PropertyName><ogc:Literal>YFT</ogc:Literal></ogc:PropertyIsEqualTo></ogc:Filter>')
+#build the I2 indicator
+result <- Atlas_i2_SpeciesByGear(df=df, 
+                                 yearAttributeName="year", 
+                                 gearTypeAttributeName="gear_type", 
+                                 speciesAttributeName="species", 
+                                 valueAttributeName="value")
 ```
 ## Output examples
 **CAUTION : following examples are not from real / validated data**
 ***
-Example for Thunnus alalunga (Albacore):
-![I2 ALB](https://raw.github.com/jsubei/WikiResources/master/I2_ALB_381165a6211c.png)
-[I2 ALB rdf](https://raw.github.com/jsubei/WikiResources/master/I2_ALB_381165a6211c.rdf)
-***
-Example for Thunnus obesus (Bigeye tuna):
-![I2 BET](https://raw.github.com/jsubei/WikiResources/master/I2_BET_38117b04b67e.png)
-[I2 BET rdf](https://raw.github.com/jsubei/WikiResources/master/I2_BET_38117b04b67e.rdf)
+Example for Thunnus albacares (yellowfin tuna):
+![I2 YFT png](https://raw.github.com/jsubei/WikiResources/master/I2_Thunnus_albacares_314a34f0c152.png)
+[I2 YFT rdf](https://raw.github.com/jsubei/WikiResources/master/I2_Thunnus_albacares_314a34f0c152.rdf)
