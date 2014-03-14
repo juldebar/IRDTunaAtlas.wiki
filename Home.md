@@ -1,6 +1,6 @@
 Welcome to the IRDTunaAtlas wiki!
 
-### How to install IRDTunaAtlas in R
+# How to install IRDTunaAtlas in R
 
 The package installation requires at least R 2.15 and installing the devtools package
 ```{r, echo = FALSE, message = FALSE}
@@ -11,7 +11,7 @@ Once the devtools package loaded, you can use the install_github as follows:
 require("devtools")
 install_github("IRDTunaAtlas", "jsubei")
 ```
-### Indicators
+# Indicators
 [Indicator I1 : Annual catches by ocean](https://github.com/jsubei/IRDTunaAtlas/wiki/Indicator-I1-%3A-Annual-catches-by-ocean)
 
 [Indicator I2 : Annual catches by gear](https://github.com/jsubei/IRDTunaAtlas/wiki/Indicator-I2-:-Annual-catches-by-gear)
@@ -32,9 +32,12 @@ install_github("IRDTunaAtlas", "jsubei")
 
 [Indicator I11 : Catches by country](https://github.com/jsubei/IRDTunaAtlas/wiki/Indicator-I11-:-Catches-by-country)
 
-### Use of indicators on a WPS server
+# Use of indicators on a WPS server
 
-For example with the i1 indicator on a 52North WPS server (http://52north.org/communities/geoprocessing/wps/index.html ):
+## The interface R script
+For testing we use an 52North WPS server ( see http://52north.org/communities/geoprocessing/wps/index.html ). 52North WPS allow to execute R scripts ( see http://52north.org/communities/geoprocessing/wps/backends/52n-wps-r.html ) with special annotations ( see http://52north.org/communities/geoprocessing/wps/backends/52n-wps-r.html#R_scripts_and_WPS-annotations ).
+
+We fisrt try the i1 indicator, so we write an interface between the WPS server and the R indicator process:
 
 Interface R script
 ```r
@@ -74,7 +77,11 @@ resultDF <- Atlas_i1_SpeciesByOcean(df=dataset)
 require(rjson)
 result <- toJSON(resultDF)
 ```
-The 52North WPS server automatically convert specials annotations of the previous interface R script to an DescribeProcess xml document ( http://schemas.opengis.net/wps/1.0.0/wpsDescribeProcess_response.xsd ):
+
+## Generated DescribeProcess document
+
+The 52North WPS server automatically convert specials annotations of the previous interface R script to an conform DescribeProcess xml document ( see http://schemas.opengis.net/wps/1.0.0/wpsDescribeProcess_response.xsd )
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <wps:ProcessDescriptions xmlns:wps="http://www.opengis.net/wps/1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xlin="http://www.w3.org/1999/xlink" xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsDescribeProcess_response.xsd" xml:lang="en-US" service="WPS" version="1.0.0">
@@ -224,8 +231,10 @@ The 52North WPS server automatically convert specials annotations of the previou
   </ProcessDescription>
 </wps:ProcessDescriptions>
 ```
+## Execute request
 
-So we could adress an "XML Execute Request" ( http://schemas.opengis.net/wps/1.0.0/wpsExecute_request.xsd ) to the wps server:
+So we could adress an "XML Execute Request" ( see http://schemas.opengis.net/wps/1.0.0/wpsExecute_request.xsd ) to the wps server:
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <wps:Execute version="1.0.0" service="WPS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.opengis.net/wps/1.0.0" xmlns:wfs="http://www.opengis.net/wfs" xmlns:wps="http://www.opengis.net/wps/1.0.0" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:gml="http://www.opengis.net/gml" xmlns:ogc="http://www.opengis.net/ogc" xmlns:wcs="http://www.opengis.net/wcs/1.1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsAll.xsd">
@@ -263,6 +272,9 @@ So we could adress an "XML Execute Request" ( http://schemas.opengis.net/wps/1.0
   </wps:ResponseForm>
 </wps:Execute>
 ```
+
+## Result
+
 So the server response is (here the script return an JSON array of output files) :
 ```json
 ["/tmp/RtmpGcmit3/I1_Thunnus_alalunga_169b7873187d.png","/tmp/RtmpGcmit3/I1_Thunnus_obesus_169b5ee3ed48.png","/tmp/RtmpGcmit3/I1_Thunnus_thynnus_169b24fc2abf.png","/tmp/RtmpGcmit3/I1_Istiophoridae_169b63a85964.png","/tmp/RtmpGcmit3/I1_Makaira_indica_169b2b33699e.png","/tmp/RtmpGcmit3/I1_Makaira_nigricans_169b5fac4120.png","/tmp/RtmpGcmit3/I1_Tetrapturus_audax_169b52e67505.png","/tmp/RtmpGcmit3/I1_Thunnus_maccoyii_169b19e4e1df.png","/tmp/RtmpGcmit3/I1_Istiophorus_platypterus_169b14ed4e02.png","/tmp/RtmpGcmit3/I1_Katsuwonus_pelamis_169b35eba365.png","/tmp/RtmpGcmit3/I1_Tetrapturus_angustirostris_169b6b310dd4.png","/tmp/RtmpGcmit3/I1_Xiphias_gladius_169b224f01a2.png","/tmp/RtmpGcmit3/I1_Thunnus_albacares_169b2bf05afc.png","/tmp/RtmpGcmit3/I1_Thunnus_alalunga_169b7873187d.rdf","/tmp/RtmpGcmit3/I1_Thunnus_obesus_169b5ee3ed48.rdf","/tmp/RtmpGcmit3/I1_Thunnus_thynnus_169b24fc2abf.rdf","/tmp/RtmpGcmit3/I1_Istiophoridae_169b63a85964.rdf","/tmp/RtmpGcmit3/I1_Makaira_indica_169b2b33699e.rdf","/tmp/RtmpGcmit3/I1_Makaira_nigricans_169b5fac4120.rdf","/tmp/RtmpGcmit3/I1_Tetrapturus_audax_169b52e67505.rdf","/tmp/RtmpGcmit3/I1_Thunnus_maccoyii_169b19e4e1df.rdf","/tmp/RtmpGcmit3/I1_Istiophorus_platypterus_169b14ed4e02.rdf","/tmp/RtmpGcmit3/I1_Katsuwonus_pelamis_169b35eba365.rdf","/tmp/RtmpGcmit3/I1_Tetrapturus_angustirostris_169b6b310dd4.rdf","/tmp/RtmpGcmit3/I1_Xiphias_gladius_169b224f01a2.rdf","/tmp/RtmpGcmit3/I1_Thunnus_albacares_169b2bf05afc.rdf"]
