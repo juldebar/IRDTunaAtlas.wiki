@@ -285,10 +285,17 @@ So the server response is (here the script return an JSON array of output files)
 Now we try with an remote csv file: http://mdst-macroes.ird.fr/atlas_i1i2.csv
 
 So we set the inputs as:
-
+```
 connection_type=remote
+```
+```
 data_type=csv
+```
+```
 url=http://mdst-macroes.ird.fr/atlas_i1i2.csv
+```
+
+
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
