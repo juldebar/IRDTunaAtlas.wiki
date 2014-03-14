@@ -233,37 +233,38 @@ The 52North WPS server automatically convert specials annotations of the previou
 ```
 ## Execute request
 
-So we could adress an "XML Execute Request" ( see http://schemas.opengis.net/wps/1.0.0/wpsExecute_request.xsd ) to the wps server:
+So we could adress an "XML Execute Request" ( see http://schemas.opengis.net/wps/1.0.0/wpsExecute_request.xsd ) to the wps server.
+
+### A execute request on WFS data source
+
+First we try with an WFS: http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas and the layer ns11:i1i2_mv
+
+So we can set the inputs as:
+```
+data_type=WFS
+```
+```
+url=http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas?REQUEST=GetFeature&VERSION=1.1.0&TYPENAMES=ns11:i1i2_mv
+```
+We express as XML:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <wps:Execute version="1.0.0" service="WPS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.opengis.net/wps/1.0.0" xmlns:wfs="http://www.opengis.net/wfs" xmlns:wps="http://www.opengis.net/wps/1.0.0" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:gml="http://www.opengis.net/gml" xmlns:ogc="http://www.opengis.net/ogc" xmlns:wcs="http://www.opengis.net/wcs/1.1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsAll.xsd">
   <ows:Identifier>org.n52.wps.server.r.Atlas_i1_SpeciesByOcean</ows:Identifier>
   <wps:DataInputs>
-  <wps:Input>
-    <ows:Identifier>connection_type</ows:Identifier>
-    <wps:Data>
-            <wps:LiteralData>remote</wps:LiteralData>
-        </wps:Data>
-  </wps:Input>
-  <wps:Input>
-    <ows:Identifier>data_type</ows:Identifier>
-    <wps:Data>
-            <wps:LiteralData>WFS</wps:LiteralData>
-        </wps:Data>
-  </wps:Input>
-  <wps:Input>
-    <ows:Identifier>url</ows:Identifier>
-    <wps:Data>
-            <wps:LiteralData>http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas</wps:LiteralData>
-        </wps:Data>
-  </wps:Input>
-  <wps:Input>
-    <ows:Identifier>layer</ows:Identifier>
-    <wps:Data>
-            <wps:LiteralData>ns11:i1i2_mv</wps:LiteralData>
-        </wps:Data>
-  </wps:Input>
+	<wps:Input>
+		<ows:Identifier>data_type</ows:Identifier>
+		<wps:Data>
+		        <wps:LiteralData>WFS</wps:LiteralData>
+	      </wps:Data>
+	</wps:Input>
+	<wps:Input>
+		<ows:Identifier>url</ows:Identifier>
+		<wps:Data>
+		        <wps:LiteralData><![CDATA[http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas?REQUEST=GetFeature&VERSION=1.1.0&TYPENAMES=ns11:i1i2_mv]]></wps:LiteralData>
+	      </wps:Data>
+	</wps:Input>
   </wps:DataInputs>
   <wps:ResponseForm>
     <wps:RawDataOutput>
@@ -273,14 +274,7 @@ So we could adress an "XML Execute Request" ( see http://schemas.opengis.net/wps
 </wps:Execute>
 ```
 
-## Result
-
-So the server response is (here the script return an JSON array of output files) :
-```json
-["/tmp/RtmpGcmit3/I1_Thunnus_alalunga_169b7873187d.png","/tmp/RtmpGcmit3/I1_Thunnus_obesus_169b5ee3ed48.png","/tmp/RtmpGcmit3/I1_Thunnus_thynnus_169b24fc2abf.png","/tmp/RtmpGcmit3/I1_Istiophoridae_169b63a85964.png","/tmp/RtmpGcmit3/I1_Makaira_indica_169b2b33699e.png","/tmp/RtmpGcmit3/I1_Makaira_nigricans_169b5fac4120.png","/tmp/RtmpGcmit3/I1_Tetrapturus_audax_169b52e67505.png","/tmp/RtmpGcmit3/I1_Thunnus_maccoyii_169b19e4e1df.png","/tmp/RtmpGcmit3/I1_Istiophorus_platypterus_169b14ed4e02.png","/tmp/RtmpGcmit3/I1_Katsuwonus_pelamis_169b35eba365.png","/tmp/RtmpGcmit3/I1_Tetrapturus_angustirostris_169b6b310dd4.png","/tmp/RtmpGcmit3/I1_Xiphias_gladius_169b224f01a2.png","/tmp/RtmpGcmit3/I1_Thunnus_albacares_169b2bf05afc.png","/tmp/RtmpGcmit3/I1_Thunnus_alalunga_169b7873187d.rdf","/tmp/RtmpGcmit3/I1_Thunnus_obesus_169b5ee3ed48.rdf","/tmp/RtmpGcmit3/I1_Thunnus_thynnus_169b24fc2abf.rdf","/tmp/RtmpGcmit3/I1_Istiophoridae_169b63a85964.rdf","/tmp/RtmpGcmit3/I1_Makaira_indica_169b2b33699e.rdf","/tmp/RtmpGcmit3/I1_Makaira_nigricans_169b5fac4120.rdf","/tmp/RtmpGcmit3/I1_Tetrapturus_audax_169b52e67505.rdf","/tmp/RtmpGcmit3/I1_Thunnus_maccoyii_169b19e4e1df.rdf","/tmp/RtmpGcmit3/I1_Istiophorus_platypterus_169b14ed4e02.rdf","/tmp/RtmpGcmit3/I1_Katsuwonus_pelamis_169b35eba365.rdf","/tmp/RtmpGcmit3/I1_Tetrapturus_angustirostris_169b6b310dd4.rdf","/tmp/RtmpGcmit3/I1_Xiphias_gladius_169b224f01a2.rdf","/tmp/RtmpGcmit3/I1_Thunnus_albacares_169b2bf05afc.rdf"]
-```
-
-## Other Execute request
+### Other Execute request
 
 Now we try with an remote csv file: http://mdst-macroes.ird.fr/atlas_i1i2.csv
 
@@ -295,7 +289,7 @@ data_type=csv
 url=http://mdst-macroes.ird.fr/atlas_i1i2.csv
 ```
 
-
+We express as XML:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -327,4 +321,12 @@ url=http://mdst-macroes.ird.fr/atlas_i1i2.csv
     </wps:RawDataOutput>
   </wps:ResponseForm>
 </wps:Execute>
+```
+
+## Result
+
+So the server response is (here the script return an JSON array of output files) :
+
+```json
+["/tmp/RtmpGcmit3/I1_Thunnus_alalunga_169b7873187d.png","/tmp/RtmpGcmit3/I1_Thunnus_obesus_169b5ee3ed48.png","/tmp/RtmpGcmit3/I1_Thunnus_thynnus_169b24fc2abf.png","/tmp/RtmpGcmit3/I1_Istiophoridae_169b63a85964.png","/tmp/RtmpGcmit3/I1_Makaira_indica_169b2b33699e.png","/tmp/RtmpGcmit3/I1_Makaira_nigricans_169b5fac4120.png","/tmp/RtmpGcmit3/I1_Tetrapturus_audax_169b52e67505.png","/tmp/RtmpGcmit3/I1_Thunnus_maccoyii_169b19e4e1df.png","/tmp/RtmpGcmit3/I1_Istiophorus_platypterus_169b14ed4e02.png","/tmp/RtmpGcmit3/I1_Katsuwonus_pelamis_169b35eba365.png","/tmp/RtmpGcmit3/I1_Tetrapturus_angustirostris_169b6b310dd4.png","/tmp/RtmpGcmit3/I1_Xiphias_gladius_169b224f01a2.png","/tmp/RtmpGcmit3/I1_Thunnus_albacares_169b2bf05afc.png","/tmp/RtmpGcmit3/I1_Thunnus_alalunga_169b7873187d.rdf","/tmp/RtmpGcmit3/I1_Thunnus_obesus_169b5ee3ed48.rdf","/tmp/RtmpGcmit3/I1_Thunnus_thynnus_169b24fc2abf.rdf","/tmp/RtmpGcmit3/I1_Istiophoridae_169b63a85964.rdf","/tmp/RtmpGcmit3/I1_Makaira_indica_169b2b33699e.rdf","/tmp/RtmpGcmit3/I1_Makaira_nigricans_169b5fac4120.rdf","/tmp/RtmpGcmit3/I1_Tetrapturus_audax_169b52e67505.rdf","/tmp/RtmpGcmit3/I1_Thunnus_maccoyii_169b19e4e1df.rdf","/tmp/RtmpGcmit3/I1_Istiophorus_platypterus_169b14ed4e02.rdf","/tmp/RtmpGcmit3/I1_Katsuwonus_pelamis_169b35eba365.rdf","/tmp/RtmpGcmit3/I1_Tetrapturus_angustirostris_169b6b310dd4.rdf","/tmp/RtmpGcmit3/I1_Xiphias_gladius_169b224f01a2.rdf","/tmp/RtmpGcmit3/I1_Thunnus_albacares_169b2bf05afc.rdf"]
 ```
