@@ -33,3 +33,196 @@ install_github("IRDTunaAtlas", "jsubei")
 [Indicator I11 : Catches by country](https://github.com/jsubei/IRDTunaAtlas/wiki/Indicator-I11-:-Catches-by-country)
 
 ### Use of indicators on a WPS server
+
+For example with the i1 indicator on a 52North WPS server (http://52north.org/communities/geoprocessing/wps/index.html ):
+
+Interface R script
+```r
+#52North WPS annotations
+# wps.des: id = Atlas_i1_SpeciesByOcean, title = IRD tuna atlas indicator i1, abstract = Graph of species catches by ocean;
+
+# wps.in: id = data_type, type = string, title = Data type (csv or WFS or MDSTServer), value = "WFS";
+# wps.in: id = url, type = string, title = Data URL, value = "http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas";
+# wps.in: id = layer, type = string, title = Data layer name, minOccurs = 0, maxOccurs = 1, value = "ns11:i1i2_mv";
+# wps.in: id = mdst_query, type = string, title = MDSTServer query. Only used with MDSTServer data type, minOccurs = 0, maxOccurs = 1;
+# wps.in: id = ogc_filter, type = string, title = OGC filter to apply on a WFS datasource. Only used with WFS data type, minOccurs = 0, maxOccurs = 1;
+# wps.in: id = connection_type, type = string, title = Data connection type (local or remote), value = "remote";
+
+# wps.in: id = datasetYearAttributeName, type = string, title = Year attribute name in the input dataset, value = "year";
+# wps.in: id = datasetOceanAttributeName, type = string, title = Ocean attribute name in the input dataset, value = "ocean";
+# wps.in: id = datasetSpeciesAttributeName, type = string, title = Species attribute name in the input dataset, value = "species";
+# wps.in: id = datasetValueAttributeName, type = string, title = Value attribute name in the input dataset, value = "value";
+
+# wps.out: id = result, type = string, title = List of result files path;
+
+if(! require(IRDTunaAtlas)) {
+  stop("Missing IRDTunaAtlas library")
+}
+
+#read the input data
+dataset <- readData(connectionType=connection_type, 
+               dataType=data_type, 
+               url=url, 
+               layer=layer,
+               MDSTQuery=mdst_query,
+		ogcFilter=ogc_filter)
+#do the mapping of dataset attributes names
+dataset <- evaluateAndRenameAttributesNames(df=dataset, objList=ls())
+#Build the indicator
+result <- Atlas_i1_SpeciesByOcean(df=df)
+```
+The 52North WPS server automatically convert specials annotations of the previous interface R script to an DescribeProcess xml document ( http://schemas.opengis.net/wps/1.0.0/wpsDescribeProcess_response.xsd ):
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<wps:ProcessDescriptions xmlns:wps="http://www.opengis.net/wps/1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xlin="http://www.w3.org/1999/xlink" xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsDescribeProcess_response.xsd" xml:lang="en-US" service="WPS" version="1.0.0">
+  <ProcessDescription statusSupported="true" storeSupported="true" wps:processVersion="">
+    <ows:Identifier>org.n52.wps.server.r.Atlas_i1_SpeciesByOcean</ows:Identifier>
+    <ows:Title>IRD tuna atlas indicator i1</ows:Title>
+    <ows:Abstract>Graph of species catches by ocean</ows:Abstract>
+    <ows:Metadata xlin:title="R Script" xlin:href="http://localhost:8080/wps/R/scripts/Atlas_i1_SpeciesByOcean.R"/>
+    <ows:Metadata xlin:title="R Session Info" xlin:href="http://localhost:8080/wps/R/sessioninfo.jsp"/>
+    <DataInputs>
+      <Input minOccurs="0" maxOccurs="1">
+        <ows:Identifier>data_type</ows:Identifier>
+        <ows:Title>Data type (csv or WFS or MDSTServer)</ows:Title>
+        <LiteralData>
+          <ows:DataType ows:reference="xs:string"/>
+          <ows:AnyValue/>
+          <DefaultValue>WFS</DefaultValue>
+        </LiteralData>
+      </Input>
+      <Input minOccurs="0" maxOccurs="1">
+        <ows:Identifier>url</ows:Identifier>
+        <ows:Title>Data URL</ows:Title>
+        <LiteralData>
+          <ows:DataType ows:reference="xs:string"/>
+          <ows:AnyValue/>
+          <DefaultValue>http://mdst-macroes.ird.fr:8080/constellation/WS/wfs/tuna_atlas</DefaultValue>
+        </LiteralData>
+      </Input>
+      <Input minOccurs="0" maxOccurs="1">
+        <ows:Identifier>layer</ows:Identifier>
+        <ows:Title>Data layer name</ows:Title>
+        <LiteralData>
+          <ows:DataType ows:reference="xs:string"/>
+          <ows:AnyValue/>
+          <DefaultValue>ns11:i1i2_mv</DefaultValue>
+        </LiteralData>
+      </Input>
+      <Input minOccurs="0" maxOccurs="1">
+        <ows:Identifier>mdst_query</ows:Identifier>
+        <ows:Title>MDSTServer query. Only used with MDSTServer data type</ows:Title>
+        <LiteralData>
+          <ows:DataType ows:reference="xs:string"/>
+          <ows:AnyValue/>
+        </LiteralData>
+      </Input>
+      <Input minOccurs="0" maxOccurs="1">
+        <ows:Identifier>ogc_filter</ows:Identifier>
+        <ows:Title>OGC filter to apply on a WFS datasource. Only used with WFS data type</ows:Title>
+        <LiteralData>
+          <ows:DataType ows:reference="xs:string"/>
+          <ows:AnyValue/>
+        </LiteralData>
+      </Input>
+      <Input minOccurs="0" maxOccurs="1">
+        <ows:Identifier>connection_type</ows:Identifier>
+        <ows:Title>Data connection type (local or remote)</ows:Title>
+        <LiteralData>
+          <ows:DataType ows:reference="xs:string"/>
+          <ows:AnyValue/>
+          <DefaultValue>remote</DefaultValue>
+        </LiteralData>
+      </Input>
+      <Input minOccurs="0" maxOccurs="1">
+        <ows:Identifier>datasetYearAttributeName</ows:Identifier>
+        <ows:Title>Year attribute name in the input dataset</ows:Title>
+        <LiteralData>
+          <ows:DataType ows:reference="xs:string"/>
+          <ows:AnyValue/>
+          <DefaultValue>year</DefaultValue>
+        </LiteralData>
+      </Input>
+      <Input minOccurs="0" maxOccurs="1">
+        <ows:Identifier>datasetOceanAttributeName</ows:Identifier>
+        <ows:Title>Ocean attribute name in the input dataset</ows:Title>
+        <LiteralData>
+          <ows:DataType ows:reference="xs:string"/>
+          <ows:AnyValue/>
+          <DefaultValue>ocean</DefaultValue>
+        </LiteralData>
+      </Input>
+      <Input minOccurs="0" maxOccurs="1">
+        <ows:Identifier>datasetSpeciesAttributeName</ows:Identifier>
+        <ows:Title>Species attribute name in the input dataset</ows:Title>
+        <LiteralData>
+          <ows:DataType ows:reference="xs:string"/>
+          <ows:AnyValue/>
+          <DefaultValue>species</DefaultValue>
+        </LiteralData>
+      </Input>
+      <Input minOccurs="0" maxOccurs="1">
+        <ows:Identifier>datasetValueAttributeName</ows:Identifier>
+        <ows:Title>Value attribute name in the input dataset</ows:Title>
+        <LiteralData>
+          <ows:DataType ows:reference="xs:string"/>
+          <ows:AnyValue/>
+          <DefaultValue>value</DefaultValue>
+        </LiteralData>
+      </Input>
+    </DataInputs>
+    <ProcessOutputs>
+      <Output>
+        <ows:Identifier>result</ows:Identifier>
+        <ows:Title>List of result files path</ows:Title>
+        <LiteralOutput>
+          <ows:DataType ows:reference="xs:string"/>
+        </LiteralOutput>
+      </Output>
+      <Output>
+        <ows:Identifier>sessionInfo</ows:Identifier>
+        <ows:Title>Information about the R session which has been used</ows:Title>
+        <ows:Abstract>Output of the sessionInfo()-method after R-script execution</ows:Abstract>
+        <ComplexOutput>
+          <Default>
+            <Format>
+              <MimeType>text/plain</MimeType>
+              <Encoding>UTF-8</Encoding>
+            </Format>
+          </Default>
+          <Supported>
+            <Format>
+              <MimeType>text/plain</MimeType>
+              <Encoding>UTF-8</Encoding>
+            </Format>
+          </Supported>
+        </ComplexOutput>
+      </Output>
+      <Output>
+        <ows:Identifier>warnings</ows:Identifier>
+        <ows:Title>Warnings from R</ows:Title>
+        <ows:Abstract>Output of the warnings()-method after R-script execution</ows:Abstract>
+        <ComplexOutput>
+          <Default>
+            <Format>
+              <MimeType>text/plain</MimeType>
+              <Encoding>UTF-8</Encoding>
+            </Format>
+          </Default>
+          <Supported>
+            <Format>
+              <MimeType>text/plain</MimeType>
+              <Encoding>UTF-8</Encoding>
+            </Format>
+          </Supported>
+        </ComplexOutput>
+      </Output>
+    </ProcessOutputs>
+  </ProcessDescription>
+</wps:ProcessDescriptions>
+```
+
+So we could adress an "XML Execute Request" ( http://schemas.opengis.net/wps/1.0.0/wpsExecute_request.xsd ) to the wps server:
+```xml
+
+```
