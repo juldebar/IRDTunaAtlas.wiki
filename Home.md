@@ -69,7 +69,10 @@ dataset <- readData(connectionType=connection_type,
 #do the mapping of dataset attributes names
 dataset <- evaluateAndRenameAttributesNames(df=dataset, objList=ls())
 #Build the indicator
-result <- Atlas_i1_SpeciesByOcean(df=df)
+resultDF <- Atlas_i1_SpeciesByOcean(df=dataset)
+#Result as JSON array of files path
+require(rjson)
+result <- toJSON(resultDF)
 ```
 The 52North WPS server automatically convert specials annotations of the previous interface R script to an DescribeProcess xml document ( http://schemas.opengis.net/wps/1.0.0/wpsDescribeProcess_response.xsd ):
 ```xml
