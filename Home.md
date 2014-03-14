@@ -31,3 +31,5 @@ install_github("IRDTunaAtlas", "jsubei")
 [Indicator I10 : Size frequencies by decade](https://github.com/jsubei/IRDTunaAtlas/wiki/Indicator-I10-:-Size-frequencies-by-decade)
 
 [Indicator I11 : Catches by country](https://github.com/jsubei/IRDTunaAtlas/wiki/Indicator-I11-:-Catches-by-country)
+
+### Use of indicators on a WPS server
