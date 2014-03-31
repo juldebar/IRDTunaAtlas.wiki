@@ -274,7 +274,7 @@ We express as XML:
 </wps:Execute>
 ```
 
-### Other Execute request
+### Other Execute request using an csv input data file
 
 Now we try with an remote csv file: http://mdst-macroes.ird.fr/atlas_i1i2.csv
 
@@ -321,6 +321,23 @@ We express as XML:
     </wps:RawDataOutput>
   </wps:ResponseForm>
 </wps:Execute>
+```
+
+### Other Execute request using an MDSTServer query as input
+
+Now we try with an query on an MDST Server, we use the http://mdst-macroes.ird.fr:8084/MDSTServerTunaAtlas server and we want to filter on 
+
+So we set the inputs as:
+```
+data_type=
+```
+```
+url=http://mdst-macroes.ird.fr:8084/MDSTServerTunaAtlas/WS/data
+```
+
+We express as XML:
+
+```xml
 ```
 
 ## Result
