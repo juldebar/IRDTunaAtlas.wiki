@@ -329,15 +329,90 @@ Now we try with an query on an MDST Server, we use the http://mdst-macroes.ird.f
 
 So we set the inputs as:
 ```
-data_type=
+data_type=MDSTServer
 ```
 ```
 url=http://mdst-macroes.ird.fr:8084/MDSTServerTunaAtlas/WS/data
+```
+We have to encode the xml MDST query, so the xml MDST query:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<mdstQuery>
+  <SourceQueryList>
+    <SourceQuery>
+      <URI>SARDARA_TUNA_ATLAS</URI>
+      <WsURL>http://mdst-macroes.ird.fr:8084/MDSTServerTunaAtlas/WS</WsURL>
+      <viewList>
+        <view>
+          <URI>I1I2</URI>
+          <criterionList>
+            <criterion xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="mdstCriterionDiscreteQuery">
+              <URI>SPECIES</URI>
+              <type>DISCRETE</type>
+              <elementList>
+                <element>
+                  <URI>ALB</URI>
+                </element>
+                <element>
+                  <URI>BET</URI>
+                </element>
+              </elementList>
+            </criterion>
+          </criterionList>
+        </view>
+      </viewList>
+    </SourceQuery>
+  </SourceQueryList>
+</mdstQuery>
+```
+after encoding become the input:
+```
+mdst_query=%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%20standalone%3D%22yes%22%3F%3E%3CmdstQuery%3E%3CSourceQueryList%3E%3CSourceQuery%3E%3CURI%3ESARDARA_TUNA_ATLAS%3C%2FURI%3E%3CWsURL%3Ehttp%3A%2F%2Flocalhost%3A8080%2FMDSTServer%2FWS%3C%2FWsURL%3E%3CviewList%3E%3Cview%3E%3CURI%3EI1I2%3C%2FURI%3E%3CcriterionList%2F%3E%3C%2Fview%3E%3C%2FviewList%3E%3C%2FSourceQuery%3E%3C%2FSourceQueryList%3E%3C%2FmdstQuery%3E
+```
+In this example we also set a flag to do not use the ecoscope SPARQL to translate species codes to scientific name:
+```
+withEcoscopeSparql=false
 ```
 
 We express as XML:
 
 ```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<wps:Execute xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.opengis.net/wps/1.0.0" xmlns:wfs="http://www.opengis.net/wfs" xmlns:wps="http://www.opengis.net/wps/1.0.0" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:gml="http://www.opengis.net/gml" xmlns:ogc="http://www.opengis.net/ogc" xmlns:wcs="http://www.opengis.net/wcs/1.1.1" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0" service="WPS" xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsAll.xsd">
+  <ows:Identifier>org.n52.wps.server.r.Atlas_i1_SpeciesByOcean</ows:Identifier>
+  <wps:DataInputs>
+    <wps:Input>
+      <ows:Identifier>data_type</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>MDSTServer</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>url</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData><![CDATA[http://mdst-macroes.ird.fr:8084/MDSTServerTunaAtlas/WS/data]]></wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>mdst_query</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData><![CDATA[%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%20standalone%3D%22yes%22%3F%3E%0A%3CmdstQuery%3E%0A%3CSourceQueryList%3E%0A%3CSourceQuery%3E%0A%3CURI%3ESARDARA_TUNA_ATLAS%3C%2FURI%3E%0A%3CWsURL%3Ehttp%3A%2F%2Fmdst-macroes.ird.fr%3A8084%2FMDSTServerTunaAtlas%2FWS%3C%2FWsURL%3E%0A%3CviewList%3E%0A%3Cview%3E%0A%3CURI%3EI1I2%3C%2FURI%3E%0A%3CcriterionList%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccriterion%20xmlns%3Axsi%3D%22http%3A%2F%2Fwww.w3.org%2F2001%2FXMLSchema-instance%22%20xsi%3Atype%3D%22mdstCriterionDiscreteQuery%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3CURI%3ESPECIES%3C%2FURI%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ctype%3EDISCRETE%3C%2Ftype%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3CelementList%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Celement%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3CURI%3EALB%3C%2FURI%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Felement%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Celement%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3CURI%3EBET%3C%2FURI%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Felement%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FelementList%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fcriterion%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2FcriterionList%3E%0A%3C%2Fview%3E%0A%3C%2FviewList%3E%0A%3C%2FSourceQuery%3E%0A%3C%2FSourceQueryList%3E%0A%3C%2FmdstQuery%3E%0A]]></wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>withEcoscopeSparql</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>false</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+  </wps:DataInputs>
+  <wps:ResponseForm>
+    <wps:RawDataOutput>
+      <ows:Identifier>result</ows:Identifier>
+    </wps:RawDataOutput>
+  </wps:ResponseForm>
+</wps:Execute>
 ```
 
 ## Result
