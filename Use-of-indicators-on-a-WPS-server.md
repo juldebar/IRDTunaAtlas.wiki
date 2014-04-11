@@ -1,5 +1,3 @@
-# Use of indicators on a WPS server
-
 ## The interface R script
 For testing we use an 52North WPS server ( see http://52north.org/communities/geoprocessing/wps/index.html ). 52North WPS allow to execute R scripts ( see http://52north.org/communities/geoprocessing/wps/backends/52n-wps-r.html ) with special annotations ( see http://52north.org/communities/geoprocessing/wps/backends/52n-wps-r.html#R_scripts_and_WPS-annotations ).
 
