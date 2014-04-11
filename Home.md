@@ -32,6 +32,8 @@ install_github("IRDTunaAtlas", "jsubei")
 
 [Indicator I11 : Catches by country](https://github.com/jsubei/IRDTunaAtlas/wiki/Indicator-I11-:-Catches-by-country)
 
+https://github.com/jsubei/IRDTunaAtlas/wiki/Use-of-indicators-on-a-WPS-server
+#[Use of indicators on a WPS server](https://github.com/jsubei/IRDTunaAtlas/wiki/Use-of-indicators-on-a-WPS-server)
 # Use of indicators on a WPS server
 
 ## The interface R script
