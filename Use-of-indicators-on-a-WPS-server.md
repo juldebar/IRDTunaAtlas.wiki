@@ -3,7 +3,7 @@ For testing we use an 52North WPS server ( see http://52north.org/communities/ge
 
 52North WPS allow to execute R scripts ( see http://52north.org/communities/geoprocessing/wps/backends/52n-wps-r.html ) with special annotations ( see http://52north.org/communities/geoprocessing/wps/backends/52n-wps-r.html#R_scripts_and_WPS-annotations ).
 
-We fisrt try the i1 indicator, so we write an interface between the WPS server and the R indicator process:
+We first try the i1 indicator, so we write an interface between the WPS server and the R indicator process:
 
 Interface R script
 ```r
