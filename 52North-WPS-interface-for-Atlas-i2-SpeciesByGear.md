@@ -1,3 +1,4 @@
+R script for interface with an 52North WPS server
 ```r
 #Atlas_i2_SpeciesByGear : build a graph of catches by gear type and by year
 
