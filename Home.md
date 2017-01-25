@@ -1,5 +1,7 @@
 Welcome to the IRDTunaAtlas wiki!
 
+[![DOI](https://zenodo.org/badge/14426294.svg)](https://zenodo.org/badge/latestdoi/14426294)
+
 # How to install IRDTunaAtlas in R
 
 The package installation requires at least R 2.15 and installing the devtools package
